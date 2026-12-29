@@ -1,6 +1,6 @@
 # LLM Evaluation and Observability
 
-A small RAG application demonstrating DeepEval, Ragas, Prometheus and Grafana without requiring a vector database or complex orchestration. Deterministic retrieval and extractive answers work offline. Optional model generation and judge evaluation are explicitly enabled by the operator.
+An integrated retrieval, LLM evaluation and observability stack using DeepEval, Ragas, Prometheus and Grafana. Deterministic retrieval and extractive answers work offline. Optional model generation and judge evaluation are explicitly enabled by the operator.
 
 ## Architecture
 
@@ -82,7 +82,7 @@ Tests run without credentials and cover deterministic retrieval, API metrics, di
 
 ## Technical constraints
 
-This is a single-worker, local learning and integration stack. The retrieval uses keyword overlap rather than embeddings; the fixed evaluation set is small. Judge metrics are not directly interchangeable or calibrated guarantees of correctness. Evaluation can be expensive and requires approved credentials; do not expose these local ports publicly or send sensitive data to unauthorized models. Production use requires service authentication, rate limits, TLS, resource limits, secret management and an asynchronous evaluation queue. The dashboard reflects measured observations only.
+The single-worker integration uses keyword retrieval and a fixed synthetic evaluation suite. Judge metrics are not directly interchangeable or calibrated guarantees of correctness. Evaluation can be expensive and requires approved credentials; do not expose these local ports publicly or send sensitive data to unauthorized models. Production use requires service authentication, rate limits, TLS, resource limits, secret management and an asynchronous evaluation queue. The dashboard reflects measured observations only.
 
 ## Framework documentation
 
