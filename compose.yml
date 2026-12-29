@@ -1,0 +1,37 @@
+services:
+  rag:
+    build:
+      context: .
+      args:
+        INSTALL_EVAL: ${INSTALL_EVAL:-1}
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ENABLE_GENERATION: ${ENABLE_GENERATION:-0}
+      ENABLE_EVALUATION: ${ENABLE_EVALUATION:-0}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GENERATOR_MODEL: ${GENERATOR_MODEL:-}
+      JUDGE_MODEL: ${JUDGE_MODEL:-}
+      EVAL_KEY: ${EVAL_KEY:-}
+      DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+      RAGAS_DO_NOT_TRACK: "true"
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-local-demo-only}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+volumes:
+  prometheus-data:
+  grafana-data:
