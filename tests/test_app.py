@@ -45,7 +45,9 @@ def test_evaluation_auth_and_metrics(monkeypatch):
         return [{"framework": "deepeval", "scores": {"faithfulness": 0.8}}]
     monkeypatch.setattr(app, "evaluate_suite", fake)
     assert client.post("/evaluate", headers={"Authorization": "Bearer " + "x" * 32}).status_code == 200
-    assert 'rag_evaluation_score_count{framework="deepeval",metric="faithfulness"}' in client.get("/metrics/").text
+    metrics = client.get("/metrics/").text
+    assert 'rag_evaluation_score_count{framework="deepeval",metric="faithfulness"}' in metrics
+    assert 'rag_evaluation_latest_score{framework="deepeval",metric="faithfulness"} 0.8' in metrics
 
 
 def test_evaluation_scores_separate_and_invalid_rejected(monkeypatch):

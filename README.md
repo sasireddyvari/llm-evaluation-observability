@@ -66,9 +66,10 @@ This evaluates three fixed synthetic questions and reports each framework's actu
 | rag_request_duration_seconds | Latency distribution including errors |
 | rag_tokens_total | Actual reported generation tokens, when available |
 | rag_evaluation_score | Per-framework and per-metric score histogram |
+| rag_evaluation_latest_score | Last successfully scored case per framework and metric (not suite average) |
 | rag_evaluation_runs_total | Completed, partial or failed evaluation runs |
 
-Grafana computes P95 latency, request rate, error ratio and interval-average evaluation scores from Prometheus. Scores appear only after successful evaluation and scraping. No synthetic placeholder scores are published. Missing token measurements are not treated as zero consumption.
+Grafana computes P95 latency, request rate, error ratio and interval-average evaluation scores from Prometheus. Scores appear only after successful evaluation and scraping. A separate latest-case gauge displays the first successful score even when an interval-average series has not accumulated enough samples. No synthetic placeholder scores are published. Missing token measurements are not treated as zero consumption.
 
 ## Testing
 

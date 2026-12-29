@@ -178,6 +178,35 @@
           "legendFormat": "{{framework}} {{metric}} {{status}} {{direction}}"
         }
       ]
+    },
+    {
+      "id": 7,
+      "title": "Latest successful evaluation score (last case)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rag_evaluation_latest_score",
+          "legendFormat": "{{framework}} {{metric}}"
+        }
+      ]
     }
   ]
 }
