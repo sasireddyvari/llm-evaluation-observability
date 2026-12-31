@@ -5,3 +5,5 @@ langchain>=0.3,<0.4
 langchain-core>=0.3,<0.4
 langchain-community>=0.3,<0.4
 langchain-openai>=0.3,<0.4
+# DeepEval 3.x passes profiles_sample_rate, supported by Sentry SDK 2.x.
+sentry-sdk>=2,<3
